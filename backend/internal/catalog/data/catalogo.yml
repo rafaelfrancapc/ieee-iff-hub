@@ -1,0 +1,178 @@
+services:
+  - slug: nuvem
+    title: Nuvem
+    summary: Arquivos compartilhados, pastas de trabalho e acervo do Ramo.
+    category: Arquivos
+    group: membros
+    software: Nextcloud
+    icon: cloud
+    state: Ativo
+    stateTone: active
+    access: Conta do Ramo
+    source: Acesso aos arquivos conforme as permissões definidas para cada equipe.
+    content: nuvem.md
+    linkKey: nextcloud
+  - slug: webmail
+    title: Webmail
+    summary: Correio eletrônico institucional para membros e diretorias.
+    category: Comunicação
+    group: membros
+    software: Roundcube
+    icon: mail
+    state: Ativo
+    stateTone: active
+    access: Conta do Ramo
+    source: Correio eletrônico oficial do Ramo Estudantil.
+    content: webmail.md
+    linkKey: mail
+  - slug: conta
+    title: Portal de Contas
+    summary: Consulta de perfil, alteração de senha e gerenciamento da conta do Ramo.
+    category: Identidade
+    group: membros
+    software: LLDAP
+    icon: account
+    state: Ativo
+    stateTone: active
+    access: Conta do Ramo
+    source: A conta do Ramo é independente da conta internacional do IEEE.
+    content: conta.md
+    linkKey: account
+  - slug: monitoramento
+    title: Monitoramento
+    summary: Acompanhamento de disponibilidade e desempenho dos serviços internos.
+    category: Infraestrutura
+    group: infraestrutura
+    software: Grafana
+    icon: monitoring
+    state: Ativo
+    stateTone: active
+    access: Acesso geral
+    source: Painel de acompanhamento da disponibilidade dos serviços do Ramo.
+    content: monitoramento.md
+    linkKey: monitoring
+  - slug: proxmox
+    title: Administração
+    summary: Gerenciamento dos servidores e recursos internos do Ramo.
+    category: Infraestrutura
+    group: infraestrutura
+    software: Proxmox
+    icon: server
+    state: Acesso restrito
+    stateTone: restricted
+    access: Equipe de infraestrutura
+    source: Acesso restrito aos administradores autorizados pela diretoria.
+    content: proxmox.md
+    linkKey: admin
+  - slug: patrimonio
+    title: Patrimônio
+    summary: Registro e localização de equipamentos e materiais do Ramo.
+    category: Administração
+    group: modulos
+    software: Inventário
+    icon: inventory
+    state: Em breve
+    stateTone: planned
+    access: Conta do Ramo
+    source: Consulta por membros; edição restrita aos responsáveis pelo patrimônio.
+    content: patrimonio.md
+    linkKey: inventory
+  - slug: repositorios
+    title: Repositórios
+    summary: Espaço destinado ao código-fonte e à documentação técnica das equipes.
+    category: Desenvolvimento
+    group: modulos
+    software: GitLab
+    icon: code
+    state: Em breve
+    stateTone: planned
+    access: Conta do Ramo
+    source: Módulo adicional para hospedagem de código e projetos técnicos.
+    content: repositorios.md
+    linkKey: repositories
+  - slug: documentacao-interna
+    title: Documentação interna
+    summary: Manuais operacionais, atas e registros de acesso restrito.
+    category: Documentação
+    group: modulos
+    software: Wiki
+    icon: docs
+    state: Em breve
+    stateTone: planned
+    access: Conta do Ramo
+    source: Os documentos internos seguem as permissões definidas para cada equipe.
+    content: documentacao-interna.md
+    linkKey: internal-docs
+
+documents:
+  - slug: primeiro-acesso
+    title: Primeiro acesso
+    summary: Como solicitar sua conta institucional e acessar os serviços internos do Ramo.
+    category: Acesso
+    state: Guia de acesso
+    access: Público
+    source: Orientações iniciais para novos membros do Ramo Estudantil.
+    content: primeiro-acesso.md
+  - slug: conta
+    title: Conta e recuperação de acesso
+    summary: Onde gerenciar seu perfil, alterar sua senha e solicitar recuperação de acesso.
+    category: Acesso
+    state: Guia de acesso
+    access: Público
+    source: O HUB direciona ao Portal de Contas e nunca solicita nem armazena senhas.
+    content: conta.md
+  - slug: arquivos
+    title: Organização dos arquivos
+    summary: Pastas de equipe na Nuvem, permissões e compartilhamento seguro de documentos.
+    category: Serviços
+    state: Guia de uso
+    access: Público
+    source: As permissões são definidas pela gestão de cada equipe ou capítulo.
+    content: arquivos.md
+  - slug: regimento
+    title: Regimento interno
+    summary: Documento de referência para a organização e as atribuições do Ramo.
+    category: Referência
+    state: Versão a confirmar
+    access: Público
+    source: Texto de referência do Ramo Estudantil IEEE IFF Campos Centro.
+    content: regimento.md
+
+chapters:
+  - slug: pes
+    acronym: PES
+    name: Power & Energy Society
+    state: ""
+    logo: pes.png
+    officers:
+      - { role: Chair, name: Erick Henriques Freitas Ribeiro }
+      - { role: Vice-Chair, name: Cleyferson Bispo de Farias }
+      - { role: Secretary, name: Matheus Gonçalves Gomes }
+      - { role: Treasurer, name: M_Gregorio }
+  - slug: ras
+    acronym: RAS
+    name: Robotics & Automation Society
+    state: ""
+    logo: ras.webp
+    officers:
+      - { role: Chair, name: Alice Vitória }
+      - { role: Vice-Chair, name: Danilo Monteiro de Oliveira }
+  - slug: cs
+    acronym: CS
+    name: Computer Society
+    state: ""
+    logo: cs.png
+    officers:
+      - { role: Chair, name: Kaynan Leal de Araujo Barbosa }
+      - { role: Vice-Chair, name: Julia Victoria Costa }
+      - { role: Secretary, name: Giovana de Castro Daher }
+      - { role: Webmaster / Comunicação, name: Guilherme Rodrigues de Sousa }
+  - slug: embs
+    acronym: EMBS
+    name: Engineering in Medicine & Biology Society
+    state: Em fundação
+    logo: embs.png
+    officers:
+      - { role: Vice-Chair, name: Julia Victoria Costa }
+      - { role: Secretary, name: Andryck Santiago }
+      - { role: Treasurer, name: Pablo de Farias Dantier }

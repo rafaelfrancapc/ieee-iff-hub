@@ -1,0 +1,156 @@
+@import "@fontsource/open-sans/400.css";
+@import "@fontsource/open-sans/500.css";
+@import "@fontsource/open-sans/600.css";
+@import "@fontsource/open-sans/700.css";
+@import "tailwindcss";
+
+:root {
+  /* Official IEEE Brand Palette */
+  --ieee-blue: #00629b;
+  --ieee-blue-hover: #004b78;
+  --ieee-dark-blue: #002855;
+  --ieee-cyan: #00b5e2;
+  --ieee-dark-teal: #007377;
+  --ieee-dark-green: #006341;
+  --ieee-dark-orange: #e87722;
+  --ieee-red: #ba0c2f;
+  --ieee-gray: #75787b;
+
+  /* Light-Only Corporate Surfaces & Ink */
+  --surface-page: #f6f8fa;
+  --surface-panel: #ffffff;
+  --surface-subtle: #eff3f7;
+  --surface-muted: #e4ebf2;
+
+  --ink-primary: #12263a;
+  --ink-secondary: #3b4f63;
+  --ink-muted: #5c6d7e;
+  --ink-link: #00629b;
+  --ink-link-hover: #004b78;
+
+  --border-subtle: #dce3ea;
+  --border-strong: #b8c6d4;
+
+  --badge-restricted-bg: #fdf3ec;
+  --badge-restricted-text: #9a3b00;
+  --badge-restricted-border: #edd0bc;
+
+  --badge-planned-bg: #f1f4f7;
+  --badge-planned-text: #526373;
+  --badge-planned-border: #d5dde5;
+
+  --focus-ring: #00629b;
+}
+
+@layer base {
+  html {
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Prose styling for Markdown operational guides */
+.prose-ieee {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 70ch;
+}
+
+.prose-ieee h1,
+.prose-ieee h2,
+.prose-ieee h3 {
+  color: var(--ink-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-top: 1.75em;
+  margin-bottom: 0.6em;
+}
+
+.prose-ieee h1:first-child,
+.prose-ieee h2:first-child {
+  margin-top: 0;
+}
+
+.prose-ieee h2 {
+  font-size: 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose-ieee h3 {
+  font-size: 1.0625rem;
+}
+
+.prose-ieee p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.prose-ieee ul,
+.prose-ieee ol {
+  margin-top: 0.75em;
+  margin-bottom: 0.9em;
+  padding-left: 1.35rem;
+}
+
+.prose-ieee ul {
+  list-style-type: disc;
+}
+
+.prose-ieee ol {
+  list-style-type: decimal;
+}
+
+.prose-ieee li {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.prose-ieee a {
+  color: var(--ink-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.prose-ieee a:hover {
+  color: var(--ink-link-hover);
+}
+
+.prose-ieee code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--surface-subtle);
+  color: var(--ink-primary);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.prose-ieee strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.prose-ieee hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.75rem 0;
+}

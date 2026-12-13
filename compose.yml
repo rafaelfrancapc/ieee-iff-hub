@@ -1,0 +1,45 @@
+services:
+  hub:
+    build: .
+    image: ieee-iff-hub:local
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8080:8080"
+    volumes:
+      - hub_data:/data
+    environment:
+      HUB_DB_PATH: /data/hub.db
+      HUB_COOKIE_SECURE: ${HUB_COOKIE_SECURE:-true}
+      HUB_NEXTCLOUD_URL: ${HUB_NEXTCLOUD_URL:-https://nuvem.ieeeiffcampos.com.br}
+      HUB_ACCOUNT_URL: ${HUB_ACCOUNT_URL:-https://sso.ieeeiffcampos.com.br}
+      HUB_MAIL_URL: ${HUB_MAIL_URL:-https://mail.ieeeiffcampos.com.br}
+      HUB_ADMIN_URL: ${HUB_ADMIN_URL:-https://admin.ieeeiffcampos.com.br}
+      HUB_MONITORING_URL: ${HUB_MONITORING_URL:-https://monitoramento.ieeeiffcampos.com.br}
+      HUB_REPOSITORIES_URL: ${HUB_REPOSITORIES_URL:-}
+      HUB_INVENTORY_URL: ${HUB_INVENTORY_URL:-}
+      HUB_INTERNAL_DOCS_URL: ${HUB_INTERNAL_DOCS_URL:-}
+      HUB_WEBSITE_URL: ${HUB_WEBSITE_URL:-}
+      HUB_SUPPORT_EMAIL: ${HUB_SUPPORT_EMAIL:-suporte@ieeeiffcampos.com.br}
+      HUB_LDAP_URL: ${HUB_LDAP_URL:-}
+      HUB_LDAP_BASE_DN: ${HUB_LDAP_BASE_DN:-dc=ieeeiffcampos,dc=com,dc=br}
+      HUB_LDAP_BIND_DN: ${HUB_LDAP_BIND_DN:-}
+      HUB_LDAP_BIND_PASSWORD: ${HUB_LDAP_BIND_PASSWORD:-}
+      HUB_LDAP_ADMIN_GROUPS: ${HUB_LDAP_ADMIN_GROUPS:-hub_admins,lldap_admin}
+      HUB_LDAP_INSECURE_SKIP_VERIFY: ${HUB_LDAP_INSECURE_SKIP_VERIFY:-false}
+    mem_limit: 128m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  hub_data:
