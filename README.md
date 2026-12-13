@@ -18,21 +18,8 @@ O HUB direciona para os serviços hospedados na infraestrutura do Ramo e inclui 
 
     docker compose up --build -d
 
-Abra `http://127.0.0.1:8080`. O Compose publica somente em `127.0.0.1`, com usuário sem privilégios (`10001:10001`), sistema de arquivos em leitura e limite de `128m` de RAM.
+Abra `http://127.0.0.1:8080`. O Compose publica com usuário sem privilégios (`10001:10001`), sistema de arquivos em leitura e limite de `128m` de RAM.
 
-## Desenvolvimento local
-
-Backend Go Gin:
-
-    cd backend
-    go test ./...
-    PORT=8080 STATIC_DIR=../frontend/dist go run ./cmd/hub
-
-Frontend Vue 3 + Tailwind CSS:
-
-    cd frontend
-    npm install
-    npm run dev
 
 ## Variáveis de ambiente
 
